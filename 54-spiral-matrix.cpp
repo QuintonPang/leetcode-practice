@@ -18,21 +18,18 @@ public:
                 answer.push_back(matrix[i][right]);
             }
             right--;
-         
             if(bottom>=top){
- for(int i = right; i>=left; i--){
-                answer.push_back(matrix[bottom][i]);
+                for(int i = right; i>=left; i--){
+                    answer.push_back(matrix[bottom][i]);
+                }
+                bottom--;
             }
-            bottom--;
+            if(right>=left){
+                for(int i = bottom; i>=top; i--){
+                    answer.push_back(matrix[i][left]);
+                }
+                left++;
             }
-                       if(right>=left){
-
-            for(int i = bottom; i>=top; i--){
-                answer.push_back(matrix[i][left]);
-            }
-                       
-            left++;
-                       }
         }
 
         return answer;
